@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="cold" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#e8f4ff"/>
+      <stop offset="100%" stop-color="#c9e7ff"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#ffe8e8"/>
+      <stop offset="100%" stop-color="#ffd1c7"/>
+    </linearGradient>
+    <linearGradient id="storage" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#f3f1ff"/>
+      <stop offset="100%" stop-color="#ded9ff"/>
+    </linearGradient>
+    <linearGradient id="network" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#ecfff4"/>
+      <stop offset="100%" stop-color="#d4ffe6"/>
+    </linearGradient>
+    <linearGradient id="security" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#fff7d6"/>
+      <stop offset="100%" stop-color="#ffe89e"/>
+    </linearGradient>
+    <linearGradient id="office" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#f7f7f7"/>
+      <stop offset="100%" stop-color="#ececec"/>
+    </linearGradient>
+    <pattern id="smartGlass" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#a7d8ff" opacity="0.25"/>
+      <path d="M0,0 L8,8 M8,0 L0,8" stroke="#5fb2ff" stroke-width="0.5" opacity="0.35"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/>
+    </marker>
+  </defs>
+
+  <!-- Site boundary -->
+  <rect x="40" y="40" width="1520" height="920" fill="#f9fbfc" stroke="#9fb6c1" stroke-width="2" rx="12"/>
+  <text x="60" y="70" font-family="Arial" font-size="18" fill="#2a2a2a">Advanced Multi-Type Data Center — 2D Facility Plan</text>
+
+  <!-- Smart glass facade indication -->
+  <rect x="50" y="50" width="1500" height="900" fill="none" stroke="#5fb2ff" stroke-width="6" opacity="0.35"/>
+  <rect x="50" y="50" width="1500" height="900" fill="url(#smartGlass)" opacity="0.2"/>
+  <text x="1340" y="70" font-family="Arial" font-size="12" fill="#2779c7">Smart glass facade</text>
+
+  <!-- Roof renewable energy zone (visual context) -->
+  <g>
+    <rect x="60" y="60" width="320" height="110" fill="#e7fbf0" stroke="#6ad19e"/>
+    <text x="70" y="80" font-family="Arial" font-size="13" fill="#256b45">Rooftop Solar PV (500 kW)</text>
+    <g transform="translate(70,92)">
+      <rect x="0" y="0" width="60" height="16" fill="#2f6aa0"/>
+      <rect x="66" y="0" width="60" height="16" fill="#2f6aa0"/>
+      <rect x="132" y="0" width="60" height="16" fill="#2f6aa0"/>
+    </g>
+    <text x="70" y="120" font-family="Arial" font-size="12" fill="#256b45">BESS: 2 MWh (peak shaving)</text>
+  </g>
+
+  <!-- Left column: Support spaces -->
+  <g>
+    <rect x="70" y="190" width="300" height="230" fill="url(#security)" stroke="#caa21a"/>
+    <text x="85" y="215" font-family="Arial" font-size="14" fill="#7a5b00">Security & Access</text>
+    <text x="85" y="235" font-family="Arial" font-size="12" fill="#7a5b00">- Biometric mantrap</text>
+    <text x="85" y="252" font-family="Arial" font-size="12" fill="#7a5b00">- CCTV 90-day retention</text>
+    <text x="85" y="269" font-family="Arial" font-size="12" fill="#7a5b00">- Perimeter monitoring</text>
+
+    <rect x="70" y="440" width="300" height="200" fill="url(#office)" stroke="#b5b5b5"/>
+    <text x="85" y="465" font-family="Arial" font-size="14" fill="#444">SOC/NOC</text>
+    <text x="85" y="485" font-family="Arial" font-size="12" fill="#444">- 24/7 operations</text>
+    <text x="85" y="502" font-family="Arial" font-size="12" fill="#444">- DR playbooks</text>
+
+    <rect x="70" y="660" width="300" height="270" fill="#fff0f0" stroke="#f0aaaa"/>
+    <text x="85" y="685" font-family="Arial" font-size="14" fill="#9b2e2e">Power & Cooling</text>
+    <text x="85" y="705" font-family="Arial" font-size="12" fill="#9b2e2e">- Dual utility, ATS</text>
+    <text x="85" y="722" font-family="Arial" font-size="12" fill="#9b2e2e">- N+1 UPS, 72h gen</text>
+    <text x="85" y="739" font-family="Arial" font-size="12" fill="#9b2e2e">- Free cooling</text>
+    <text x="85" y="756" font-family="Arial" font-size="12" fill="#9b2e2e">- Liquid loops (HD)</text>
+    <text x="85" y="773" font-family="Arial" font-size="12" fill="#9b2e2e">- AI cooling</text>
+  </g>
+
+  <!-- Core data halls -->
+  <!-- Zone 1: High-Density Big Data Processing -->
+  <g>
+    <rect x="400" y="140" width="700" height="280" fill="url(#cold)" stroke="#7db7ff"/>
+    <text x="415" y="165" font-family="Arial" font-size="14" fill="#1c4f8a">Zone 1: High-Density Big Data (15–25 kW/rack, liquid)</text>
+    <!-- Hot aisle / cold aisle representation -->
+    <g opacity="0.9">
+      <rect x="420" y="185" width="660" height="20" fill="#dff2ff"/>
+      <rect x="420" y="215" width="660" height="20" fill="url(#hot)"/>
+      <rect x="420" y="245" width="660" height="20" fill="#dff2ff"/>
+      <rect x="420" y="275" width="660" height="20" fill="url(#hot)"/>
+      <rect x="420" y="305" width="660" height="20" fill="#dff2ff"/>
+    </g>
+    <text x="1080" y="200" font-family="Arial" font-size="11" fill="#1c4f8a">Cold</text>
+    <text x="1080" y="230" font-family="Arial" font-size="11" fill="#c0392b">Hot</text>
+    <text x="1080" y="260" font-family="Arial" font-size="11" fill="#1c4f8a">Cold</text>
+    <text x="1080" y="290" font-family="Arial" font-size="11" fill="#c0392b">Hot</text>
+    <text x="1080" y="320" font-family="Arial" font-size="11" fill="#1c4f8a">Cold</text>
+    <!-- Liquid cooling manifolds -->
+    <path d="M410,340 L1080,340" stroke="#2aa198" stroke-width="4"/>
+    <text x="420" y="360" font-family="Arial" font-size="11" fill="#2aa198">Liquid cooling manifold (40+ kW/rack)</text>
+  </g>
+
+  <!-- Zone 2: Standard Compute -->
+  <g>
+    <rect x="400" y="440" width="700" height="220" fill="#eef6ff" stroke="#9bc7ff"/>
+    <text x="415" y="465" font-family="Arial" font-size="14" fill="#1c4f8a">Zone 2: Standard Compute (5–10 kW/rack, air)</text>
+    <g opacity="0.9">
+      <rect x="420" y="485" width="660" height="18" fill="#dff2ff"/>
+      <rect x="420" y="510" width="660" height="18" fill="url(#hot)"/>
+      <rect x="420" y="535" width="660" height="18" fill="#dff2ff"/>
+      <rect x="420" y="560" width="660" height="18" fill="url(#hot)"/>
+    </g>
+    <text x="420" y="600" font-family="Arial" font-size="11" fill="#1c4f8a">In-row cooling (VFD)</text>
+  </g>
+
+  <!-- Zone 3: Storage -->
+  <g>
+    <rect x="400" y="680" width="440" height="240" fill="url(#storage)" stroke="#b7aaff"/>
+    <text x="415" y="705" font-family="Arial" font-size="14" fill="#4c3fb3">Zone 3: Storage (Object, Distributed, Archive)</text>
+    <text x="415" y="725" font-family="Arial" font-size="12" fill="#4c3fb3">- MinIO, HDFS, CephFS, JBOD</text>
+    <text x="415" y="742" font-family="Arial" font-size="12" fill="#4c3fb3">- Tier0/1/2, EC 8+4 / 12+4</text>
+  </g>
+
+  <!-- Zone 4: Network Core -->
+  <g>
+    <rect x="860" y="680" width="240" height="240" fill="url(#network)" stroke="#8be0b2"/>
+    <text x="875" y="705" font-family="Arial" font-size="14" fill="#147d4f">Zone 4: Network Core</text>
+    <text x="875" y="725" font-family="Arial" font-size="12" fill="#147d4f">- Spine/Leaf (100G)</text>
+    <text x="875" y="742" font-family="Arial" font-size="12" fill="#147d4f">- Load balancers</text>
+    <text x="875" y="759" font-family="Arial" font-size="12" fill="#147d4f">- Security appliances</text>
+  </g>
+
+  <!-- Right column: Edge pods and network hubs -->
+  <g>
+    <rect x="1140" y="140" width="390" height="370" fill="#f1fffb" stroke="#9be9d3"/>
+    <text x="1155" y="165" font-family="Arial" font-size="14" fill="#0e7c62">Edge Pods & Network Hubs</text>
+    <rect x="1160" y="190" width="160" height="90" fill="#e0fff5" stroke="#67d9bd"/>
+    <text x="1170" y="215" font-family="Arial" font-size="12" fill="#0e7c62">Edge Pod A</text>
+    <text x="1170" y="235" font-family="Arial" font-size="11" fill="#0e7c62">- Ingestion</text>
+    <text x="1170" y="250" font-family="Arial" font-size="11" fill="#0e7c62">- Local AI</text>
+    <rect x="1330" y="190" width="180" height="90" fill="#e0fff5" stroke="#67d9bd"/>
+    <text x="1340" y="215" font-family="Arial" font-size="12" fill="#0e7c62">Edge Pod B</text>
+    <text x="1340" y="235" font-family="Arial" font-size="11" fill="#0e7c62">- Stream proc</text>
+
+    <rect x="1160" y="300" width="350" height="90" fill="#f0fffb" stroke="#96eada"/>
+    <text x="1170" y="325" font-family="Arial" font-size="12" fill="#0e7c62">Network Hub</text>
+    <text x="1170" y="345" font-family="Arial" font-size="11" fill="#0e7c62">- Carrier diverse meet-me</text>
+
+    <path d="M1100,280 C1120,280 1140,280 1160,280" stroke="#2b7a78" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="1000" y="275" font-family="Arial" font-size="11" fill="#2b7a78">100G uplinks</text>
+  </g>
+
+  <!-- Storage vault (tape/immutable) -->
+  <g>
+    <rect x="1140" y="540" width="390" height="180" fill="#fffaf0" stroke="#ffd19a"/>
+    <text x="1155" y="565" font-family="Arial" font-size="14" fill="#9b6a00">Storage Vault (Immutable / WORM)</text>
+    <text x="1155" y="585" font-family="Arial" font-size="12" fill="#9b6a00">- Offline air-gapped copies</text>
+  </g>
+
+  <!-- Hierarchy ribbon: Enterprise → Colocation → Cloud → Edge -->
+  <g>
+    <rect x="400" y="100" width="700" height="28" fill="#eaf2ff" stroke="#c7dbff" rx="14"/>
+    <text x="420" y="119" font-family="Arial" font-size="13" fill="#275ea8">Enterprise → Colocation → Cloud → Edge</text>
+  </g>
+
+  <!-- PUE/WUE and sensors strip -->
+  <g>
+    <rect x="1140" y="740" width="390" height="180" fill="#eef9ff" stroke="#b9defa"/>
+    <text x="1155" y="765" font-family="Arial" font-size="14" fill="#175a8a">Energy & Sensors</text>
+    <text x="1155" y="788" font-family="Arial" font-size="12" fill="#175a8a">PUE target: 1.3–1.4 | WUE: < 1.5 L/kWh</text>
+    <text x="1155" y="810" font-family="Arial" font-size="12" fill="#175a8a">- PDU-level monitoring</text>
+    <text x="1155" y="828" font-family="Arial" font-size="12" fill="#175a8a">- Thermal mapping (AI)</text>
+  </g>
+
+  <!-- Legend -->
+  <g>
+    <rect x="60" y="900" width="1480" height="50" fill="#ffffff" stroke="#e5e5e5"/>
+    <circle cx="90" cy="925" r="7" fill="#c9e7ff" stroke="#7db7ff"/>
+    <text x="105" y="930" font-family="Arial" font-size="12" fill="#1c4f8a">Compute (cold/hot aisle)</text>
+    <circle cx="330" cy="925" r="7" fill="#ded9ff" stroke="#b7aaff"/>
+    <text x="345" y="930" font-family="Arial" font-size="12" fill="#4c3fb3">Storage</text>
+    <circle cx="470" cy="925" r="7" fill="#d4ffe6" stroke="#8be0b2"/>
+    <text x="485" y="930" font-family="Arial" font-size="12" fill="#147d4f">Network core</text>
+    <circle cx="630" cy="925" r="7" fill="#fff7d6" stroke="#ffe89e"/>
+    <text x="645" y="930" font-family="Arial" font-size="12" fill="#7a5b00">Security</text>
+    <circle cx="760" cy="925" r="7" fill="#f7f7f7" stroke="#b5b5b5"/>
+    <text x="775" y="930" font-family="Arial" font-size="12" fill="#444">SOC/NOC</text>
+    <rect x="900" y="916" width="30" height="16" fill="#2f6aa0"/>
+    <text x="940" y="930" font-family="Arial" font-size="12" fill="#256b45">Solar PV</text>
+    <line x1="1090" y1="920" x2="1120" y2="920" stroke="#2aa198" stroke-width="4"/>
+    <text x="1130" y="925" font-family="Arial" font-size="12" fill="#2aa198">Liquid cooling</text>
+  </g>
+
+</svg>
