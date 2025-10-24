@@ -1,0 +1,59 @@
+graph TD
+  %% Spine–Leaf Fabric with MLAG/VPC and dual-homed servers
+  subgraph Spine[Spine Layer (4x100G)]
+    S1(Spine 1):::spine
+    S2(Spine 2):::spine
+    S3(Spine 3):::spine
+    S4(Spine 4):::spine
+  end
+
+  subgraph Leaf[Leaf Layer (25/100G)]
+    L01(Leaf 01):::leaf
+    L02(Leaf 02):::leaf
+    L03(Leaf 03):::leaf
+    L04(Leaf 04):::leaf
+    L05(Leaf 05):::leaf
+    L06(Leaf 06):::leaf
+    L07(Leaf 07):::leaf
+    L08(Leaf 08):::leaf
+    %% ... L09–L40 similar ...
+  end
+
+  classDef spine fill:#0ea5e9,stroke:#0369a1,color:#fff
+  classDef leaf fill:#10b981,stroke:#065f46,color:#fff
+  classDef server fill:#f59e0b,stroke:#92400e,color:#000
+  classDef storage fill:#a78bfa,stroke:#5b21b6,color:#fff
+  classDef mgmt fill:#94a3b8,stroke:#334155,color:#fff
+
+  %% Full-mesh between leaf and spine (shown partially for clarity)
+  S1 --- L01; S1 --- L02; S1 --- L03; S1 --- L04
+  S2 --- L01; S2 --- L02; S2 --- L03; S2 --- L04
+  S3 --- L05; S3 --- L06; S3 --- L07; S3 --- L08
+  S4 --- L05; S4 --- L06; S4 --- L07; S4 --- L08
+
+  %% Dual-homed servers via MLAG/VPC
+  subgraph Racks[Sample Racks]
+    direction TB
+    BDS1[Big Data Node]:::server
+    BDS2[Big Data Node]:::server
+    GPU1[GPU Node]:::server
+    STOR1[Object Storage Node]:::storage
+    MGMT1[Mgmt/Infra]:::mgmt
+  end
+
+  L01 == MLAG/VPC ==> BDS1
+  L02 == MLAG/VPC ==> BDS1
+  L03 == MLAG/VPC ==> GPU1
+  L04 == MLAG/VPC ==> GPU1
+  L05 == LACP/iSCSI/NFS ==> STOR1
+  L06 == LACP/iSCSI/NFS ==> STOR1
+  L07 == OOB Mgmt ==> MGMT1
+  L08 == OOB Mgmt ==> MGMT1
+
+  %% Overlays and routing
+  classDef overlay fill:#22c55e,stroke:#166534,color:#fff
+  VXLAN[VXLAN EVPN Overlay (Zero oversub in Big Data zone)]:::overlay
+  BGPOSPF[BGP/OSPF ECMP + Fast Reroute]:::overlay
+  VXLAN -. control-plane .- BGPOSPF
+  L01 --- VXLAN; L02 --- VXLAN; L03 --- VXLAN; L04 --- VXLAN
+  L05 --- VXLAN; L06 --- VXLAN; L07 --- VXLAN; L08 --- VXLAN

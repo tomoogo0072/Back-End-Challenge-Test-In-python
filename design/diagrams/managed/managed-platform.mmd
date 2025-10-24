@@ -1,0 +1,93 @@
+flowchart TB
+  %% Managed Platform: Open-source powered hybrid/multi-cloud operations
+  subgraph UI[Managed Platform UI]
+    Dash[Unified Dashboard]
+    Alerts[Alerts & SLOs]
+    Compliance[Compliance & Audit]
+    Workflows[Provision/Deploy/Scale Workflows]
+  end
+
+  subgraph Control[Control Plane]
+    Policy[Policy Engine (HA)]
+    Scheduler[Workload Scheduler]
+    Optimizer[Resource/Carbon Optimizer]
+    SecCtrl[Security Controller]
+  end
+
+  subgraph Integrations[Open Source Integrations]
+    Orchestrators[OpenStack | Kubernetes | Rancher/OpenShift]
+    IaC[Terraform | Ansible]
+    Observability[Prometheus/Thanos | Grafana | ELK | Jaeger]
+    Security[Keycloak | Vault | Calico/Istio | Wazuh/Graylog]
+  end
+
+  subgraph Substrates[Substrate Targets]
+    Enterprise[Enterprise DC]
+    Colo[Colocation DC]
+    Cloud[Public Cloud(s)]
+    Edge[Edge Pods]
+  end
+
+  %% UI to control plane
+  Dash --> Policy
+  Alerts --> Policy
+  Compliance --> Policy
+  Workflows --> Scheduler
+
+  %% Control plane to integrations
+  Policy --> Orchestrators
+  Scheduler --> Orchestrators
+  Optimizer --> Orchestrators
+  SecCtrl --> Security
+  Policy --> IaC
+  Observability --> Alerts
+
+  %% Integrations to substrates (bidirectional)
+  Orchestrators <--> Enterprise
+  Orchestrators <--> Colo
+  Orchestrators <--> Cloud
+  Orchestrators <--> Edge
+  IaC <--> Enterprise
+  IaC <--> Colo
+  IaC <--> Cloud
+  IaC <--> Edge
+  Security <--> Enterprise
+  Security <--> Colo
+  Security <--> Cloud
+  Security <--> Edge
+  Observability <--> Enterprise
+  Observability <--> Colo
+  Observability <--> Cloud
+  Observability <--> Edge
+
+  %% Optimizations and governance
+  subgraph Telemetry[Telemetry & Optimization]
+    PUE[PUE/WUE + Power/Carbon]
+    Util[CPU/GPU/Memory/IO Utilization]
+    Costs[Cost & Capacity]
+  end
+  Enterprise --> PUE
+  Colo --> PUE
+  Cloud --> Costs
+  Edge --> Util
+
+  PUE --> Optimizer
+  Util --> Optimizer
+  Costs --> Optimizer
+  Optimizer ==> Scheduler
+  Policy ==> SecCtrl
+
+  %% Security outcomes
+  subgraph Outcomes[Outcomes]
+    HA[High Availability]
+    DR[DR Orchestration]
+    Sec[Zero Trust & RBAC]
+    Perf[Performance SLAs]
+    Green[Energy Efficiency]
+  end
+
+  Scheduler --> HA
+  Policy --> DR
+  SecCtrl --> Sec
+  Optimizer --> Green
+  Observability --> Perf

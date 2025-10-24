@@ -1,0 +1,94 @@
+flowchart LR
+  %% System-Level Architecture with redundancy and PUE analytics
+  subgraph Users[Users & Integrations]
+    Devs[Developers]
+    Analysts[Data Scientists]
+    BI[BI/Apps]
+  end
+
+  subgraph Access[Ingress]
+    APIGW[Kong/APISIX API Gateway]
+    WAF[WAF (ModSecurity/OWASP CRS)]
+  end
+
+  subgraph Mesh[Service Mesh]
+    Istio[Istio mTLS, traffic shaping]
+  end
+
+  subgraph Compute[Compute Tiers]
+    BigData[Hadoop/Spark/Flink Clusters]
+    GPU[GPU Cluster (A100/H100)]
+    K8s[Kubernetes (dev/stage/prod)]
+    VM[Virtualization (VMware/KVM)]
+  end
+
+  subgraph Storage[Storage Tiers]
+    Tier0[NVMe All-Flash (Tier0)]
+    Tier1[Hybrid SSD/HDD (Tier1)]
+    Tier2[HDD JBOD (Tier2)]
+    Obj[Object Storage (MinIO, EC 8+4/12+4)]
+    HDFS[HDFS/CephFS/GlusterFS]
+  end
+
+  subgraph Network[Network Fabric]
+    SpineLeaf[Spine–Leaf (EVPN-VXLAN)]
+    Seg[Segmentation (Mgmt/Storage/Data/DMZ)]
+    SecAppl[Security Appliances (FW, IDS/IPS, DDoS)]
+  end
+
+  subgraph Facilities[Power & Cooling]
+    Power[Dual Feeds, N+1 UPS, 2N critical, 72h Gen]
+    Cooling[Hot/Cold, In-row, Economizers, Liquid]
+    Sensors[IoT Sensors: PDU, CRAC, Thermal]
+    PUE[Analytics: PUE/WUE, Carbon]
+    Sensors --> PUE
+  end
+
+  subgraph Sec[Security]
+    IAM[Keycloak (SAML/OIDC, MFA, RBAC)]
+    Vault[HashiCorp Vault (KMS/HSM)]
+    NAC[802.1X/NAC]
+    ZT[Zero Trust/Calico]
+    SIEM[Wazuh + Graylog]
+  end
+
+  subgraph Ops[Operations]
+    Orchestration[OpenStack, Terraform, Ansible]
+    Monitor[Prometheus + Thanos + Grafana]
+    Logs[ELK/EFK]
+    Trace[Jaeger]
+    Airflow[Airflow Schedules]
+  end
+
+  Devs --> APIGW
+  Analysts --> APIGW
+  BI --> APIGW
+  APIGW --> WAF --> Istio
+  Istio --> K8s
+  Istio --> BigData
+  Istio --> GPU
+  VM --- APIGW
+
+  BigData <--> HDFS
+  BigData <--> Obj
+  GPU <--> Tier0
+  K8s <--> Obj
+  VM <--> Tier1
+  Tier0 <--> SpineLeaf
+  Tier1 <--> SpineLeaf
+  Tier2 <--> SpineLeaf
+  Obj <--> SpineLeaf
+
+  SpineLeaf --- Seg --- SecAppl
+  IAM --> Istio
+  Vault --> Istio
+  NAC --> SpineLeaf
+  ZT --> K8s
+  SIEM -. logs/alerts .- Monitor
+  Monitor -. scrape .- K8s
+  Logs -. ship .- SIEM
+  Trace -. spans .- Logs
+
+  PUE -. feedback .- Orchestration
+  Orchestration -. scale/placement .- K8s
+  Airflow -. workflows .- BigData

@@ -1,0 +1,37 @@
+flowchart TB
+  %% Energy Monitoring and Optimization
+  subgraph Sensors[Facility & IT Sensors]
+    PDU[PDU Power Meters]
+    CRAC[CRAC/Chiller Telemetry]
+    Thermal[Thermal Cameras/IR Sensors]
+    IT[Server Telemetry (CPU/GPU power, DVFS, C-States)]
+    Renew[Renewables (PV, Wind), Battery SOC]
+  end
+
+  subgraph Data[Data & Analytics]
+    TSDB[Prometheus + Thanos (long-term)]
+    Kafka[Kafka Streams]
+    Model[AI Optimizer (Cooling+Placement+Carbon-aware)]
+    Dash[Grafana PUE/WUE + Carbon Dashboard]
+  end
+
+  subgraph Actuators[Actuators & Control]
+    Fan[VFD Fan Speed]
+    Setpoint[Cooling Setpoints/Economizer Modes]
+    DVFS[CPU/GPU DVFS Policies]
+    Scheduler[Workload Scheduler (Slurm/K8s Affinity)]
+    SpinDown[Storage Spin-down]
+  end
+
+  PDU --> TSDB
+  CRAC --> TSDB
+  Thermal --> TSDB
+  IT --> TSDB
+  Renew --> TSDB
+  TSDB --> Kafka --> Model --> Dash
+  Model ==> Fan
+  Model ==> Setpoint
+  Model ==> DVFS
+  Model ==> Scheduler
+  Model ==> SpinDown
+  Dash -. recommendations .- Scheduler

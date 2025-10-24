@@ -1,0 +1,59 @@
+flowchart TB
+  %% Facility zones and flows
+  subgraph Perimeter[Security Perimeter]
+    Gate[Perimeter Fencing + Motion Detection]
+    Mantrap[Biometric + Mantrap]
+  end
+
+  subgraph Facility[Enterprise DC Facility]
+    direction LR
+
+    subgraph Power[Power & Distribution]
+      Utility[Dual Utility Feeds (separate substations)]
+      UPS[N+1 UPS (2N critical)]
+      GEN[Diesel Generators (72h fuel)]
+      ATS[Automatic Transfer Switches]
+      PDU[Smart PDUs (PDU-level metering)]
+      Utility --> UPS --> ATS --> PDU
+      GEN --> ATS
+    end
+
+    subgraph Cooling[Cooling Plant]
+      HACC[Hot/Cold Aisle Containment]
+      InRow[In-row Cooling (VFD)]
+      Economizer[Free Cooling (Air/Water Economizers)]
+      Liquid[Liquid Cooling (40+ kW/rack)]
+      HACC --- InRow --- Economizer --- Liquid
+    end
+
+    subgraph SOC[SOC & NOC]
+      SOC1[24/7 SOC]\n      NOC1[Control/Monitoring Center]
+      CCTV[CCTV 90-day retention]
+      SOC1 --- NOC1 --- CCTV
+    end
+
+    subgraph Zones[White Space]
+      direction TB
+      Z1[Zone 1: High-Density Big Data (15–25 kW/rack, Liquid)]
+      Z2[Zone 2: Standard Compute (5–10 kW/rack, Air)]
+      Z3[Zone 3: Storage (Dense JBOD/Object)]
+      Z4[Zone 4: Network Core (Spine-Leaf, LB, Sec)]
+    end
+
+    subgraph StorageVault[Storage Vaults]
+      Tape[Archive / Cold Storage]\n      WORM[Immutable (WORM)]
+    end
+
+    subgraph EdgePods[Edge Pods Staging]
+      PodBay[Edge Pods / Micro-DCs]
+    end
+
+    Power ===|Power Feeds| Zones
+    Cooling ===|Supply/Return Air + Liquid Loops| Zones
+    SOC ===|Operations| Zones
+    Zones --- Z4
+    Zones --- StorageVault
+    EdgePods -. logistics .- Zones
+  end
+
+  Gate --> Mantrap --> Facility
