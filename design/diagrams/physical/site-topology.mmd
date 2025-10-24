@@ -1,0 +1,32 @@
+graph LR
+  %% Multi-site topology: Enterprise ↔ Colo ↔ DR ↔ Cloud ↔ Edge
+  subgraph Enterprise_DC[Enterprise DC (Tier III+, 99.982% uptime)]
+    Z1[Zone 1: High-Density Big Data]\n    Z2[Zone 2: Standard Compute]\n    Z3[Zone 3: Storage]\n    Z4[Zone 4: Network Core]\n    PWR[Power: Dual feeds, N+1 UPS, 2N critical, 72h gens]\n    CLG[Cooling: Hot/Cold aisle, In-row VFD, Economizers, Liquid]\n    SEC[Physical Security: Biometric+Mantrap, CCTV 90d, Zoned cages]\n  end
+
+  subgraph Colocation_DC[Colocation DC (Carrier-diverse)]
+    ColoCage[Customer Cages + Meet-Me Rooms]
+  end
+
+  subgraph DR_DC[Secondary DC (DR, >100 km)]
+    DRCore[Active/Standby Core]\n    DRStorage[Synchronous/Async Replication]
+  end
+
+  subgraph Cloud[Public Cloud Providers]
+    DirectPeering[Direct Peering / Cloud Interconnects]
+  end
+
+  subgraph Edge[3–5 Edge Sites]
+    Edge1[Edge Pod A]\n    Edge2[Edge Pod B]\n    Edge3[Edge Pod C]
+  end
+
+  Enterprise_DC ---|Dedicated fiber 10–100 Gbps| Colocation_DC
+  Enterprise_DC ===|Encrypted DWDM, 2 paths| DR_DC
+  Enterprise_DC -->|2x100G| DirectPeering
+  Colocation_DC -->|Carrier diversity| DirectPeering
+  Edge1 -. SD-WAN/IPsec .-> Colocation_DC
+  Edge2 -. SD-WAN/IPsec .-> Colocation_DC
+  Edge3 -. SD-WAN/IPsec .-> Colocation_DC
+  Edge1 -. optional DIA/5G .-> Cloud
+  DRStorage ==> |RPO 15m, RTO 4h| Enterprise_DC
+
+  note over Enterprise_DC,DR_DC: PUE target 1.3–1.4; WUE < 1.5 L/kWh

@@ -1,0 +1,118 @@
+flowchart LR
+  %% Application & Services Logical Architecture
+  subgraph Sources[Data Sources]
+    IoT[IoT/Edge Sensors]
+    Apps[Enterprise Apps]
+    RDBMS[Operational DBs]
+    Logs[App/Infra Logs]
+    Files[Batch Files]
+  end
+
+  subgraph Ingestion[Data Ingestion Layer]
+    Kafka[Apache Kafka (10+ brokers, 3x repl)]
+    NiFi[Apache NiFi (Flow/ETL)]
+    Fluentd[Fluentd/Logstash]
+    Sqoop[Sqoop]
+  end
+
+  subgraph Storage[Data Storage Layer]
+    HDFS[HDFS]
+    HBase[Apache HBase]
+    Cassandra[Apache Cassandra]
+    MinIO[MinIO (S3-compatible)]
+    RDBMS2[PostgreSQL/MariaDB]
+  end
+
+  subgraph Processing[Data Processing Layer]
+    Spark[Apache Spark (Batch/Stream)]
+    Flink[Apache Flink (Real-time)]
+    MR[Hadoop MapReduce]
+    Trino[Presto/Trino SQL]
+  end
+
+  subgraph Analytics[Analytics & ML Layer]
+    Notebooks[Zeppelin/Jupyter]
+    MLflow[MLflow]
+    Kubeflow[Kubeflow Pipelines]
+    DL[TensorFlow/PyTorch]
+  end
+
+  subgraph Platform[Platform & Orchestration]
+    K8s[Kubernetes (dev/stage/prod)]
+    VM[VMware/KVM]
+    OpenStack[OpenStack]
+    CI[CI/CD (GitLab/Jenkins + Harbor)]
+    Mesh[Istio Service Mesh]
+    APIGW[Kong/APISIX API GW]
+  end
+
+  subgraph Security[Security & Governance]
+    Keycloak[Keycloak (SAML/OIDC, MFA, RBAC)]
+    Ranger[Apache Ranger]
+    Atlas[Apache Atlas]
+    Vault[HashiCorp Vault]
+  end
+
+  subgraph Observability[Monitoring & Ops]
+    Prom[Prometheus+Thanos]
+    Graf[Grafana Dashboards]
+    ELK[ELK/EFK]
+    Jaeger[Jaeger Tracing]
+    Airflow[Apache Airflow]
+  end
+
+  subgraph MultiCloud[Hybrid/Multi-Cloud & Edge]
+    Cloud[Cloud APIs/Interconnect]
+    Edge[Edge Pods (SD-WAN/IPsec)]
+    Interop[Multi-cloud Interop APIs]
+  end
+
+  %% Flows
+  IoT --> Kafka
+  Apps --> NiFi
+  RDBMS --> Sqoop
+  Logs --> Fluentd
+  Files --> NiFi
+
+  Kafka --> Spark
+  Kafka --> Flink
+  NiFi --> HDFS
+  NiFi --> MinIO
+  Fluentd --> ELK
+  Sqoop --> HDFS
+  Sqoop --> RDBMS2
+
+  Spark --> HDFS
+  Spark --> MinIO
+  Flink --> MinIO
+  MR --> HDFS
+  Trino <--> HDFS
+  Trino <--> MinIO
+
+  Notebooks --> Spark
+  Notebooks --> Trino
+  MLflow <--> DL
+  Kubeflow --> DL
+
+  %% Platform bindings
+  APIGW --> Mesh --> K8s
+  DL --> K8s
+  Spark --- VM
+  OpenStack --- VM
+  CI -. build/deploy .- K8s
+
+  %% Security and obs
+  Keycloak --> APIGW
+  Vault --> K8s
+  Ranger --> HDFS
+  Atlas --> HDFS
+  Prom -. scrape .- K8s
+  Graf -. visualize .- Prom
+  ELK -. logs .- K8s
+  Jaeger -. traces .- K8s
+  Airflow -. orchestration .- Spark
+
+  %% Hybrid/Edge
+  K8s <--> Cloud
+  K8s <--> Edge
+  Interop -. policies .- Mesh
