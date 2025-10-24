@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect x="20" y="20" width="1560" height="960" fill="#fffaf2" stroke="#ffd7a8" rx="12"/>
+  <text x="40" y="50" font-family="Arial" font-size="20" fill="#7a5b00">Security Architecture — Physical + Cyber + Compliance</text>
+
+  <g>
+    <rect x="60" y="80" width="1480" height="260" fill="#fff" stroke="#ffd7a8"/>
+    <text x="80" y="110" font-family="Arial" font-size="16" fill="#7a5b00">Perimeter & Facility</text>
+    <text x="80" y="135" font-family="Arial" font-size="12" fill="#7a5b00">Fencing + motion, CCTV (90d), biometric + mantrap, cages by zone</text>
+    <text x="80" y="155" font-family="Arial" font-size="12" fill="#7a5b00">SOC 24/7, visitor logging, asset tracking</text>
+  </g>
+
+  <g>
+    <rect x="60" y="360" width="720" height="260" fill="#fff" stroke="#ffd7a8"/>
+    <text x="80" y="390" font-family="Arial" font-size="16" fill="#7a5b00">Network Security</text>
+    <text x="80" y="415" font-family="Arial" font-size="12" fill="#7a5b00">Perimeter: pfSense/OPNsense (active-active), WAF (ModSecurity), DDoS scrubbing</text>
+    <text x="80" y="435" font-family="Arial" font-size="12" fill="#7a5b00">Internal: Zero Trust (Calico), 802.1X, VLAN isolation, DNSSEC</text>
+    <text x="80" y="455" font-family="Arial" font-size="12" fill="#7a5b00">IDS/IPS: Suricata + ET Open rules</text>
+  </g>
+
+  <g>
+    <rect x="820" y="360" width="720" height="260" fill="#fff" stroke="#ffd7a8"/>
+    <text x="840" y="390" font-family="Arial" font-size="16" fill="#7a5b00">Identity, Access & Secrets</text>
+    <text x="840" y="415" font-family="Arial" font-size="12" fill="#7a5b00">Keycloak (SAML/OAuth2/OIDC), MFA (TOTP/WebAuthn), RBAC</text>
+    <text x="840" y="435" font-family="Arial" font-size="12" fill="#7a5b00">Privileged: Guacamole, Vault, JIT access, session recording</text>
+  </g>
+
+  <g>
+    <rect x="60" y="640" width="720" height="160" fill="#fff" stroke="#ffd7a8"/>
+    <text x="80" y="670" font-family="Arial" font-size="16" fill="#7a5b00">Data Security</text>
+    <text x="80" y="695" font-family="Arial" font-size="12" fill="#7a5b00">At rest: AES‑256 (LUKS, dm‑crypt); In transit: TLS 1.3, IPsec</text>
+    <text x="80" y="715" font-family="Arial" font-size="12" fill="#7a5b00">HSM for critical keys; DLP at egress; immutable backups</text>
+  </g>
+
+  <g>
+    <rect x="820" y="640" width="720" height="160" fill="#fff" stroke="#ffd7a8"/>
+    <text x="840" y="670" font-family="Arial" font-size="16" fill="#7a5b00">Security Operations & Compliance</text>
+    <text x="840" y="695" font-family="Arial" font-size="12" fill="#7a5b00">Wazuh SIEM, Graylog, OpenVAS, Lynis, automated patching, IR playbooks</text>
+    <text x="840" y="715" font-family="Arial" font-size="12" fill="#7a5b00">ISO 27001, TIA-942, SOC2, GDPR readiness; OpenSCAP scans</text>
+  </g>
+</svg>

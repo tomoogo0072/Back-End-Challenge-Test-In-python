@@ -1,0 +1,136 @@
+meta:
+  name: advanced-multi-type-data-center
+  version: 1.0.0
+  compliance:
+    - ISO 27001
+    - TIA-942
+    - SOC 2
+    - GDPR-readiness
+  availability:
+    uptime_target: 99.95%
+    primary_tier: Tier III+
+    dr_distance_km: ">=100"
+
+sites:
+  primary:
+    power:
+      utility_feeds: 2
+      ups: N+1
+      generators:
+        capacity_hours: 72
+      distribution: [480V, 208V]
+      ats: true
+      pue_target: 1.35
+    cooling:
+      aisles: hot_cold_containment
+      in_row_vfd: true
+      economizers: [air_side, water_side]
+      liquid_cooling: true
+      wue_target_l_per_kwh: 1.5
+    security:
+      perimeter: [fencing, motion_detection]
+      access: [biometric, mantrap]
+      soc_24x7: true
+      cctv_retention_days: 90
+    zones:
+      zone1_high_density:
+        power_density_kw_per_rack: 15-25
+        workloads: [hadoop, spark, gpu]
+      zone2_standard_compute:
+        power_density_kw_per_rack: 5-10
+        workloads: [vm, db]
+      zone3_storage:
+        storage: [minio, hdfs, cephfs, jbod]
+      zone4_network_core:
+        architecture: spine_leaf
+
+  dr:
+    replication:
+      synchronous: [tier0, tier1]
+      asynchronous: [tier2]
+    rpo_minutes: 15
+    rto_hours: 4
+
+network:
+  spine:
+    count: 4
+    speed_gbps: 100
+  leaf:
+    count: 40
+    speed_gbps: [25, 100]
+  overlays: [vxlan]
+  segmentation: [management, storage, data_processing, public_dmz]
+  wan:
+    internet_links_gbps: [100, 100]
+    sdwan_edges: true
+    cloud_peering: true
+
+compute:
+  big_data:
+    hadoop_nodes: 200
+    spark_nodes: 100
+    gpu_nodes: 50
+    stream_nodes: 30
+  virtualization_hosts: 100
+  kubernetes_clusters: [dev, staging, prod]
+
+storage:
+  tiers:
+    tier0_nvme:
+      usable_tb: 500
+    tier1_ssd_hybrid:
+      usable_pb: 2
+    tier2_hdd:
+      usable_pb: 10
+  object_storage:
+    system: minio
+    raw_pb: 20
+    erasure_coding: EC 8+4
+
+security:
+  perimeter:
+    firewall: [pfSense, OPNsense]
+    ids_ips: suricata
+    ddos: scrubbing
+    waf: modsecurity
+  internal:
+    zero_trust: calico
+    nac_8021x: true
+    vlan_isolation: true
+    dnssec: true
+  iam:
+    idp: keycloak
+    mfa: [totp, webauthn]
+    rbac: true
+  secrets:
+    manager: vault
+  siem:
+    host_ids: wazuh
+    logs: graylog
+
+monitoring:
+  metrics: prometheus
+  visualization: grafana
+  tracing: jaeger
+  logs: elk
+  retention_days:
+    metrics: 15
+
+energy:
+  hardware:
+    energy_star: true
+    psu_efficiency: ">=96%"
+    liquid_cooling_hd: true
+  workload:
+    scheduler: slurm
+    power_aware: true
+    vm_consolidation: true
+    gpu_time_sharing: true
+  renewables:
+    solar_kw: 500
+    wind_ppa: true
+    battery_mwh: 2
+  monitoring:
+    pdu_power: true
+    pue_dashboard: true
+    ai_optimization: true
